@@ -221,3 +221,6 @@ html.whitetop, html.whitetop body { background: #fff; }
 html.whitetop .project .hero { background: #fff; }
 .project .fullimg.darkfrom { box-shadow: 0 0 0 6000px #000; clip-path: inset(0 -6000px -6000px -6000px); }
 html.whitetop .project .fullimg:not(.darkfrom), html.whitetop .project .pn, html.whitetop .foot { position: relative; z-index: 1; }
+html.whitetop, html.whitetop body { color: #000; }
+html.whitetop .project .pn, html.whitetop .foot { color: #fff; }
+html.whitetop .foot { color: #8a8a8a; }
