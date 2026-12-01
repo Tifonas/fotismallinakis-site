@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>parthenogenesis | Packaging concept | Fotis Mallinakis</title>
+<meta name="description" content="Packaging concept and illustration for the Parthenogenesis film DVD sleeves, with hand and type layers that slide into place as you scroll.">
+<link rel="canonical" href="https://fotismallinakis.com/parthenogenesis.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fotis Mallinakis">
+<meta property="og:title" content="parthenogenesis | Packaging concept | Fotis Mallinakis">
+<meta property="og:description" content="Packaging concept and illustration for the Parthenogenesis film DVD sleeves, with hand and type layers that slide into place as you scroll.">
+<meta property="og:url" content="https://fotismallinakis.com/parthenogenesis.html">
+<meta property="og:image" content="https://fotismallinakis.com/images/parthenogenesis-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="parthenogenesis | Packaging concept | Fotis Mallinakis">
+<meta name="twitter:description" content="Packaging concept and illustration for the Parthenogenesis film DVD sleeves, with hand and type layers that slide into place as you scroll.">
+<meta name="twitter:image" content="https://fotismallinakis.com/images/parthenogenesis-hero.jpg">
 <link rel="preload" href="fonts/hanken-grotesk-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -25,16 +37,15 @@
   <section class="info grid" style="grid-column: 1 / -1">
     <div class="name">Packaging concept</div>
     <div class="details">
-      <p>Client Name, <em>Project Title</em><br>
-      Project type<br>
-      Location<br>
+      <p>Parthenogenesis<br>
+      Role: packaging concept, illustration<br>
       2026</p>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In porta ex a porta blandit. Suspendisse feugiat justo at mauris molestie molestie. Ut mattis urna sed sem pulvinar, vitae rutrum nulla ultrices. Curabitur laoreet erat et sapien venenatis luctus.</p>
+      <p>A packaging concept for the DVD sleeves of the film Parthenogenesis. Illustrated hands and layered typography sit on the box, and as you scroll they slide into place to reveal each film card.</p>
     </div>
   </section>
 
   <section class="blocks grid" style="grid-column: 1 / -1">
-    <div class="px" style="grid-column: 1 / -1; grid-row: 1"><img class="px-bg" src="images/parthenogenesis-bg-v4.jpg" width="1400" height="5372" alt="Parthenogenesis: a black box of film cards on a dark table" loading="eager"><img class="px-t t1" src="images/parthenogenesis-type-1.webp" style="left:17.2031%;top:10.9652%;width:63.1250%" data-dx="-0.1477" data-dy="0.1874" alt="Parthenogenesis, a distinctive experience for the user" loading="lazy" decoding="async"><img class="px-t t2" src="images/parthenogenesis-type-2.webp" style="left:17.2031%;top:10.9652%;width:63.1250%" data-dx="-0.1602" data-dy="0.2082" alt="" loading="lazy" decoding="async"><img class="px-h lower" src="images/parthenogenesis-hand-lower.webp" style="left:0.2083%;top:37.8980%;width:64.1667%" data-dx="-0.0021" data-dy="0.0708" alt="A hand slides a second film card out from the box" loading="lazy" decoding="async"><img class="px-h upper" src="images/parthenogenesis-hand-upper.webp" style="left:0.0000%;top:26.4472%;width:64.7222%" data-dx="0.0000" data-dy="0.0000" alt="A hand holds a film card" loading="lazy" decoding="async"></div>
+    <div class="px" style="grid-column: 1 / -1; grid-row: 1"><img class="px-bg" src="images/parthenogenesis-bg-v4.jpg" width="1400" height="5372" alt="Parthenogenesis: a black box of film cards on a dark table" loading="eager"><img class="px-t t1" src="images/parthenogenesis-type-1.webp" style="left:17.2031%;top:10.9652%;width:63.1250%" data-dx="-0.1477" data-dy="0.1874" alt="Parthenogenesis, a distinctive experience for the user" loading="lazy" decoding="async"><img class="px-t t2" src="images/parthenogenesis-type-2.webp" style="left:17.2031%;top:10.9652%;width:63.1250%" data-dx="-0.1602" data-dy="0.2082" alt="Second line of text on the Parthenogenesis packaging" loading="lazy" decoding="async"><img class="px-h lower" src="images/parthenogenesis-hand-lower.webp" style="left:0.2083%;top:37.8980%;width:64.1667%" data-dx="-0.0021" data-dy="0.0708" alt="A hand slides a second film card out from the box" loading="lazy" decoding="async"><img class="px-h upper" src="images/parthenogenesis-hand-upper.webp" style="left:0.0000%;top:26.4472%;width:64.7222%" data-dx="0.0000" data-dy="0.0000" alt="A hand holds a film card" loading="lazy" decoding="async"></div>
     <script>
 (function(){var root=document.querySelector(".px");if(!root)return;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;var up=root.querySelector(".px-h.upper");var ls=[].slice.call(root.querySelectorAll("[data-dx]")).filter(function(l){return +l.dataset.dx||+l.dataset.dy;});if(!ls.length)return;var vh=0,W=0,top=0,raf=0,cen=[],cenU=0,hU=0;function measure(){vh=innerHeight;var r=root.getBoundingClientRect();W=r.width;top=r.top+pageYOffset;cen=ls.map(function(l){return top+l.offsetTop+l.offsetHeight/2;});if(up){cenU=top+up.offsetTop+up.offsetHeight/2;hU=up.offsetHeight;}update();}function update(){raf=0;var y=pageYOffset;for(var i=0;i<ls.length;i++){var l=ls[i];var ty=l.classList.contains("px-t");var p;if(ty){var vy=cen[i]-y;var R=1.125;p=(vh*(0.25+R)-vy)/(vh*R);}else{var u=cenU-y;var us=vh-hU/2;var ue=0.25*vh-(cen[i]-cenU);p=(us-u)/(us-ue);}p=p<0?0:p>1?1:p;var k=1-p;l.style.transform="translate3d("+(+l.dataset.dx*W*k).toFixed(1)+"px,"+(+l.dataset.dy*W*k).toFixed(1)+"px,0)";}}function onScroll(){if(!raf)raf=requestAnimationFrame(update);}addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",measure);if(window.ResizeObserver)new ResizeObserver(measure).observe(root);addEventListener("load",measure);measure();})();
     </script>
@@ -43,7 +54,7 @@
 
   <nav class="pn grid" style="grid-column: 1 / -1">
     <a class="prev" href="beyond-podcast.html">&larr; Previous project<span>Beyond Podcast | Explainer videos showreel</span></a>
-    <a class="next" href="trinity.html">Next project &rarr;<span>TRINITY | Emergency infographics</span></a>
+    <a class="next" href="trinity.html">Next project &rarr;<span>TRINITY | Infographics</span></a>
   </nav>
 </main>
 
