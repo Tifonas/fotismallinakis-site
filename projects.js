@@ -11,7 +11,6 @@ window.PROJECTS = [
   { slug: "trinity",        title: "TRINITY | Infographics",              image: "images/trinity.jpg",        bg: "#e6e2d0", x: 1454, y: 931, w: 400, h: 400, cap: "Trinity\ninfographics", cats: "illustration\ntypography" },
   { slug: "paroles",        title: "PAROLES | French teacher visual identity",      image: "images/paroles.jpg",        bg: "#FDEFE8", x: 2059, y: 1398, w: 500, h: 391, cap: "Paroles\nvisual identity", cats: "visual identity\nbrand voice" },
   { slug: "showcase",       title: "Fotis | Personal projects",                     image: "images/showcase.jpg",       bg: "#d20607", x: 2901, y: 572, w: 496, h: 496, cap: "Fotis\npersonal projects", cats: "product design\ntypography\nmotion" },
-  { slug: "john-cage",      title: "John Cage",                                     image: "images/john-cage.jpg",      bg: "#f2f2f2", x: 3528, y: 1311, w: 388, h: 388, cap: "John cage\nvinyl sleeve", cats: "packaging\ngraphic design" },
   { slug: "blak-aviation",  title: "BLAK Aviation | Aircraft icon design",          image: "images/blak-aviation.jpg",  bg: "#1f1f1f", x: 2772, y: 1296, w: 463, h: 231, cap: "Blak aviation\nillustration system", cats: "icon design\nillustration" },
   { slug: "life-in-the-folds", title: "life in the folds | Editorial, typeface design", image: "images/life-in-the-folds.jpg", bg: "#1a0d0d", x: 3106, y: 1938, w: 360, h: 492, cap: "Life in the folds\neditorial", cats: "editorial\ntypeface design" }
 ];
