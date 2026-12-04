@@ -4,7 +4,6 @@
 // cap = caption under the photo (\n = new line). cats = categories, shown only while the cursor is over the photo.
 // image = file inside /images. The same file is used on the homepage and the project page.
 window.PROJECTS = [
-  { slug: "kokkinou",       title: "Kokkinou | Interior designer brand identity",    image: "images/kokkinou.jpg",         bg: "#e6dfd6", x: 2109, y: 600, w: 500, h: 500, cap: "Kokkinou\ninterior designer branding", cats: "brand identity\nbrand voice" },
   { slug: "anima",          title: "anima | Artist’s cryptocurrency brand identity", image: "images/anima.jpg",       bg: "#e8dca0", x: 1328, y: 1619, w: 500, h: 281, cap: "Anima\nbrand identity", cats: "brand identity\nmotion graphics\nUI/UX" },
   { slug: "beyond-podcast", title: "Beyond Podcast | Explainer videos showreel",    image: "images/beyond-podcast.jpg", bg: "#38c6fe", x: 2379, y: 2001, w: 500, h: 391, cap: "Beyond podcast\nexplainer videos", cats: "motion graphics\n2D animation" },
   { slug: "parthenogenesis",title: "parthenogenesis | Packaging concept",           image: "images/parthenogenesis.jpg",bg: "#d6e2db", x: 1619, y: 2173, w: 400, h: 400, cap: "Parthenogenesis\nDVD sleeves", cats: "packaging\nillustration" },
