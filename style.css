@@ -229,6 +229,6 @@ html.whitetop .foot { color: #8a8a8a; }
 :root { --bar: 20px; }
 @media (max-width: 700px) { :root { --bar: 15px; } }
 .bar a { font-size: var(--bar); line-height: calc(var(--bar) + 2px); }
-/* Screens 1280px and wider: all other text 14px. */
-@media (min-width: 1280px) { :root { --cap: 14px; --capH: 14px; --foot: 14px; } }
+/* Screens 1280px and wider: descriptions, story, contact and prev/next 20px; captions and footer 14px. */
+@media (min-width: 1280px) { :root { --cap: 20px; --capH: 14px; --foot: 14px; } }
 
