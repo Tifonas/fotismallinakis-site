@@ -232,4 +232,3 @@ html.whitetop .foot { color: #8a8a8a; }
 /* Screens 1280px and wider: all other text 14px. */
 @media (min-width: 1280px) { :root { --cap: 14px; --capH: 14px; --foot: 14px; } }
 
-.project .blocks.noinfo { margin-top: 0; }
