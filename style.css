@@ -251,7 +251,7 @@ html.whitetop .foot { color: #8a8a8a; }
 .project .pbars .cv-r { right: 0; transform-origin: 100% 50%; }
 .project .pbars .cv-l { box-shadow: -3px 0 0 #fff0e9; }
 .project .pbars .cv-r { box-shadow: 3px 0 0 #fff0e9; }
-.project .pbars { overflow: visible; }
+.project .pbars { overflow: hidden; }
 .project .pbars .ext { position: absolute; background: #4581b3; }
 .project .pbars .cv-ro, .project .pbars .cv-lo { background: #fff; box-shadow: none; }
 .project .pbars .cv-ro { transform-origin: 100% 50%; }

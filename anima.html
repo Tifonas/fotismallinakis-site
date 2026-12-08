@@ -31,7 +31,7 @@
 </header>
 
 <main class="grid">
-  <div class="hero wide bleed" id="hero" style="--tile-bg: #e8dca0">
+  <div class="hero wide bleed" id="hero" style="--tile-bg: #eef0ec">
     <img src="images/anima-hero.jpg" alt="anima | Artist’s cryptocurrency brand identity" onerror="this.parentNode.classList.add('missing')">
   </div>
 
@@ -45,15 +45,6 @@
   </section>
 
   <section class="blocks grid" style="grid-column: 1 / -1">
-    <div class="ph viewer3d" style="grid-column: 1 / span 12; grid-row: 5; aspect-ratio: 1065 / 599" data-glb="images/thesis-coin.glb" role="img" aria-label="Interactive 3D model of the thesis coin. Drag sideways to rotate."></div>
-    <script type="module">
-      var host = document.querySelector('.viewer3d');
-      function boot() { import('./coin-viewer.js').then(function (m) { m.start(host); }).catch(function () {}); }
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); boot(); } }, { rootMargin: '600px 0px' });
-        io.observe(host);
-      } else { boot(); }
-    </script>
     <div class="ph video" style="grid-column: 1 / span 12; grid-row: 6; aspect-ratio: 1065 / 599"><iframe src="https://www.youtube-nocookie.com/embed/yP18JjrxWjw?rel=0" title="Anima video" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     <div class="long" style="grid-column: 1 / -1; grid-row: 1">
       <img src="images/anima-long-1.jpg" width="1500" height="1553" alt="Contemporary Art Market book, photographed spread by spread" loading="eager"><img src="images/anima-long-2.jpg" width="1500" height="1553" alt="AnimA hardcover book seen from the side with a blue and red gradient edge and a cover reading Contemporary Art Market" loading="eager"><img src="images/anima-long-3.jpg" width="1500" height="1553" alt="Open AnimA book with large red, blue and navy abstract shapes across the pages" loading="lazy"><img src="images/anima-long-4.jpg" width="1500" height="1553" alt="Inside page of the AnimA book with numbered chapters in red and small text" loading="lazy"><img src="images/anima-long-5.jpg" width="1500" height="1553" alt="Open book spread with an artwork of coloured dots and a column of text" loading="lazy"><img src="images/anima-long-6.jpg" width="1500" height="1553" alt="Colour experimentation page of the AnimA book with the letters C, A and M and small illustrated figures" loading="lazy"><img src="images/anima-long-7.jpg" width="1500" height="1553" alt="Book page with the letters C, A and M built from pill shapes holding small illustrated people" loading="lazy"><img src="images/anima-long-8.jpg" width="1500" height="1552" alt="Navy book cover with a large red balloon dog illustration and the words Contemporary Art Market" loading="lazy">
