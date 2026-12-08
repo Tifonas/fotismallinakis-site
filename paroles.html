@@ -22,6 +22,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<style>html.project body { background: #fff1ea; }</style>
 </head>
 <body class="project">
 <header class="bar">
@@ -119,13 +120,13 @@
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var el={plus:box.querySelector(".pq-plus"),quedes:box.querySelector(".pq-quedes"),paroles:box.querySelector(".pq-paroles"),logo:box.querySelector(".pq-logo")};
   function bez(x1,y1,x2,y2){return function(t){if(t<=0)return 0;if(t>=1)return 1;var lo=0,hi=1,u=t,i;for(i=0;i<24;i++){var cx=3*x1*u*(1-u)*(1-u)+3*x2*u*u*(1-u)+u*u*u;if(cx<t)lo=u;else hi=u;u=(lo+hi)/2;}return 3*y1*u*(1-u)*(1-u)+3*y2*u*u*(1-u)+u*u*u;};}
-  var easeIn=bez(.42,0,1,1), easeOut=bez(0,0,.58,1);
+  var easeOut=bez(0,0,.58,1);
   /* seconds on the timeline: each line starts 0.5s after the one before, the logo 0.5s after the last line */
   var T=[["plus",0,1,-1128/1440],["quedes",.5,1,1153/1440],["paroles",1,1,-1128/1440]], LOGO=[1.5,.6], TOTAL=2.1;
   var ticking=false;
   function apply(p){
     var t=p*TOTAL, W=box.clientWidth;
-    T.forEach(function(a){var q=Math.min(1,Math.max(0,(t-a[1])/a[2])), e=easeIn(q);
+    T.forEach(function(a){var q=Math.min(1,Math.max(0,(t-a[1])/a[2])), e=easeOut(q);
       el[a[0]].style.transform="translate3d("+((1-e)*a[3]*W)+"px,0,0)";});
     var q=Math.min(1,Math.max(0,(t-LOGO[0])/LOGO[1])), e=easeOut(q);
     el.logo.style.transform="scale("+e+")"; el.logo.style.opacity=q>0?1:0;
@@ -133,7 +134,8 @@
   function update(){
     ticking=false;
     var r=box.getBoundingClientRect(), vh=window.innerHeight;
-    var start=vh*0.9, end=Math.max((vh-r.height)/2, vh*0.05);
+    /* runs from the block entering the screen until its logo (at 90% of the block height) is on screen, never over less than 0.45 screen heights of scrolling */
+    var start=vh*0.9, end=Math.min(vh*0.95-r.height*0.9, start-vh*0.45);
     var p=(start-r.top)/(start-end); p=Math.min(1,Math.max(0,p));
     apply(p);
   }
