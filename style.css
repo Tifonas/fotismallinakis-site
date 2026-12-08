@@ -232,3 +232,8 @@ html.whitetop .foot { color: #8a8a8a; }
 /* Screens 1280px and wider: descriptions, story, contact and prev/next 20px; captions and footer 14px. */
 @media (min-width: 1280px) { :root { --cap: 20px; --capH: 14px; --foot: 14px; } }
 
+
+/* Paroles: scroll-scrubbed lettering (design box 1440 x 960, cream page colour behind it) */
+.project .pqp { position: relative; width: 100vw; width: 100cqw; justify-self: center; aspect-ratio: 1440 / 960; overflow: hidden; }
+.project .pqp .pq { position: absolute; height: auto; display: block; will-change: transform; }
+.project .pqp .pq-logo { transform-origin: 0 100%; }
