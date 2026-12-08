@@ -89,7 +89,7 @@
     <div class="ph img" style="grid-column: 1 / span 6; grid-row: 5; aspect-ratio: 1 / 1"><img src="images/paroles-3.jpg" alt="Hand-drawn mind map of ideas for the Paroles identity" loading="lazy"></div>
     <div class="ph img" style="grid-column: 7 / span 6; grid-row: 5; aspect-ratio: 1 / 1"><img src="images/paroles-4.jpg" alt="Lettering sketches and experiments for the Paroles wordmark" loading="lazy"></div>
     <div class="ph img" style="grid-column: 1 / span 12; grid-row: 6; aspect-ratio: 1066 / 800"><img src="images/paroles-9.jpg" alt="Three alternative Paroles logo treatments" loading="lazy"></div>
-    <div class="ph img" style="grid-column: 1 / span 12; grid-row: 7; aspect-ratio: 1066 / 800"><img src="images/paroles-6.jpg" alt="Three Paroles wordmarks on blue bars with a mouth, a hand writing and an ear inside the speech bubble" loading="lazy"></div>
+    <div class="ph img pbars" id="pbars" style="grid-column: 1 / span 12; grid-row: 7; aspect-ratio: 1066 / 800"><img src="images/paroles-6.jpg" alt="Three Paroles wordmarks on blue bars with a mouth, a hand writing and an ear inside the speech bubble" loading="lazy"><i class="cv cv-l" data-row="0" style="top:10.141%;height:17.691%;width:27.670%"></i><i class="cv cv-r" data-row="0" style="top:10.141%;height:17.691%;width:25.330%"></i><i class="cv cv-l" data-row="1" style="top:40.637%;height:17.987%;width:16.980%"></i><i class="cv cv-r" data-row="1" style="top:40.637%;height:17.987%;width:24.770%"></i><i class="cv cv-l" data-row="2" style="top:71.799%;height:17.839%;width:27.770%"></i><i class="cv cv-r" data-row="2" style="top:71.799%;height:17.839%;width:40.810%"></i></div>
     <div class="ph img" style="grid-column: 1 / span 12; grid-row: 8; aspect-ratio: 1066 / 800"><img src="images/paroles-7.jpg" alt="Chart titled Months from zero to B2 comparing one student’s result with competitors" loading="lazy"></div>
     <div class="ph img" style="grid-column: 1 / span 12; grid-row: 9; aspect-ratio: 1066 / 800"><img src="images/paroles-8.jpg" alt="Paroles colour palette of peach, purple, orange and blue with RGB values" loading="lazy"></div>
     <div class="ph img" style="grid-column: 1 / span 12; grid-row: 10; aspect-ratio: 1440 / 923"><img src="images/paroles-10.jpg" alt="A hand holding two Paroles pocket notebooks, one cream and one blue, with the Plus que des paroles lettering on the covers" loading="lazy"></div>
@@ -141,6 +141,25 @@
   }
   function req(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
   wrap.classList.add("is-live");
+  window.addEventListener("scroll",req,{passive:true}); window.addEventListener("resize",req); update();
+})();
+</script>
+
+<script>
+/* Paroles bars: blue bars grow outward from their short "before" size to full width, scrubbed by scroll (both ways), ease-out, 1.5s each, 0.3s apart. */
+(function(){
+  var box=document.getElementById("pbars"); if(!box) return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function bez(x1,y1,x2,y2){return function(t){if(t<=0)return 0;if(t>=1)return 1;var lo=0,hi=1,u=t,i;for(i=0;i<24;i++){var cx=3*x1*u*(1-u)*(1-u)+3*x2*u*u*(1-u)+u*u*u;if(cx<t)lo=u;else hi=u;u=(lo+hi)/2;}return 3*y1*u*(1-u)*(1-u)+3*y2*u*u*(1-u)+u*u*u;};}
+  var easeOut=bez(0,0,.58,1), DUR=1.5, GAP=.3, TOTAL=DUR+2*GAP;
+  var L=box.querySelectorAll(".cv-l"), R=box.querySelectorAll(".cv-r"), ticking=false;
+  function apply(p){ var t=p*TOTAL;
+    for(var i=0;i<3;i++){ var q=Math.min(1,Math.max(0,(t-i*GAP)/DUR)), s=1-easeOut(q);
+      L[i].style.transform="scaleX("+s+")"; R[i].style.transform="scaleX("+s+")"; } }
+  function update(){ ticking=false; var r=box.getBoundingClientRect(), vh=window.innerHeight;
+    var c=r.top+r.height/2, p=(vh*1.0-c)/(vh*0.55); apply(Math.min(1,Math.max(0,p))); }
+  function req(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
+  box.classList.add("is-live");
   window.addEventListener("scroll",req,{passive:true}); window.addEventListener("resize",req); update();
 })();
 </script>

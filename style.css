@@ -242,3 +242,12 @@ html.whitetop .foot { color: #8a8a8a; }
 .project .pqp .pq-stage { position: absolute; left: 50%; top: 0; height: 100%; aspect-ratio: 1440 / 960; transform: translateX(-50%); }
 .project .pqp .pq { position: absolute; height: auto; display: block; will-change: transform; }
 .project .pqp .pq-logo { transform-origin: 0 100%; }
+
+/* Paroles bars: cream covers retract to reveal the full-width bars */
+.project .pbars { position: relative; overflow: hidden; }
+.project .pbars .cv { display: none; position: absolute; background: #fff0e9; will-change: transform; }
+.project .pbars.is-live .cv { display: block; }
+.project .pbars .cv-l { left: 0; transform-origin: 0 50%; }
+.project .pbars .cv-r { right: 0; transform-origin: 100% 50%; }
+.project .pbars .cv-l { box-shadow: -3px 0 0 #fff0e9; }
+.project .pbars .cv-r { box-shadow: 3px 0 0 #fff0e9; }
