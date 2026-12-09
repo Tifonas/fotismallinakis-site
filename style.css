@@ -257,3 +257,5 @@ html.whitetop .foot { color: #8a8a8a; }
 .project .pbars .cv-ro { transform-origin: 100% 50%; }
 .project .pbars .cv-lo { transform-origin: 0 50%; }
 .project .pbars .nosh { box-shadow: none; }
+.project .info .details strong { font-weight: 700; }
+.project .info .name .cd { text-transform: none; }
