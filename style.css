@@ -48,7 +48,9 @@ a { color: inherit; text-decoration: none; }
   column-gap: calc(16px * var(--s)); row-gap: calc(2px * var(--s)); margin-top: calc(12px * var(--s)); }
 .item .nm, .item .ds, .item .cats { display: block; font-size: var(--capH); line-height: calc(var(--capH) + 2px); white-space: pre; }
 .item .nm { font-weight: 700; }
-.item .ds, .item .cats { margin-left: auto; text-align: right; }
+.item .row { display: grid; grid-template-columns: 1fr auto; }
+.item .nm { grid-column: 1; grid-row: 1; }
+.item .ds, .item .cats { grid-column: 1; grid-row: 2; margin: 0; text-align: left; }
 .item .cats { display: none; pointer-events: none; }
 @keyframes cats-in { from { opacity: 0; } to { opacity: 1; } }
 @media (hover: hover) {
