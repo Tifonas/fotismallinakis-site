@@ -235,7 +235,7 @@ html.whitetop .foot { color: #8a8a8a; }
 
 
 /* Paroles: scroll-scrubbed lettering (design box 1440 x 960, cream page colour behind it) */
-.project .pqp-wrap { position: relative; width: 100vw; width: 100cqw; justify-self: center; }
+.project .pqp-wrap { position: relative; width: 100vw; width: 100cqw; justify-self: center; margin-top: -200px; }
 .project .pqp-wrap.is-live { height: calc(var(--pqH) + 120vh); }
 .project .pqp { --pqH: min(66.667cqw, 88vh); position: sticky; top: max(60px, calc((100vh - var(--pqH)) / 2)); width: 100%; height: var(--pqH); overflow: hidden; }
 .project .pqp-wrap { --pqH: min(66.667cqw, 88vh); }
