@@ -262,3 +262,10 @@ html.whitetop .foot { color: #8a8a8a; }
 .project .info .name .cd { text-transform: none; }
 .project .hero video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .project .hero.wide.r169 { aspect-ratio: 16 / 9; }
+
+/* Paroles blocks: edge to edge, scroll-scrubbed pieces */
+.project .pl { position: relative; width: 100vw; width: 100cqw; justify-self: center; overflow: hidden; }
+.project .pl .lg { position: absolute; display: block; will-change: transform; transform-origin: 50% 50%; }
+.project .pl .bb { position: absolute; background: #4582b3; will-change: transform; }
+.project .pl .bl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.project .pl svg { position: absolute; display: block; will-change: transform; }
