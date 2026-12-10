@@ -42,8 +42,7 @@ a { color: inherit; text-decoration: none; }
 .item canvas.bw { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   opacity: 0; pointer-events: none; will-change: opacity; }
 /* Under each photo: project name (bold) on the left, short descriptor on the right.
-   Cursor on the photo: the descriptor is swapped for the categories. Touch screens: name + descriptor
-   on the left, categories always shown on the right. */
+   Cursor on the photo: the descriptor is swapped for the categories. Touch screens: name + descriptor only. */
 .item .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
   column-gap: calc(16px * var(--s)); row-gap: calc(2px * var(--s)); margin-top: calc(12px * var(--s)); }
 .item .nm, .item .ds, .item .cats { display: block; font-size: var(--capH); line-height: calc(var(--capH) + 2px); white-space: pre; }
@@ -57,11 +56,9 @@ a { color: inherit; text-decoration: none; }
   .item .box:hover + .row .ds { display: none; }
   .item .box:hover + .row .cats { display: block; animation: cats-in .2s ease; }
 }
+/* Touch screens have no hover: name + descriptor only (categories repeat the descriptor) */
 @media (hover: none) {
-  .item .row { display: grid; grid-template-columns: 1fr auto; }
-  .item .nm { grid-column: 1; grid-row: 1; }
-  .item .ds { grid-column: 1; grid-row: 2; margin: 0; text-align: left; }
-  .item .cats { display: block; grid-column: 2; grid-row: 1 / span 3; }
+  .item .cats { display: none !important; }
 }
 
 /* Phone: header spreads evenly, canvas rules stay the same */
