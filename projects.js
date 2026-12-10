@@ -11,5 +11,5 @@ window.PROJECTS = [
   { slug: "paroles",        title: "PAROLES | French teacher visual identity",      image: "images/paroles.jpg",        bg: "#FDEFE8", x: 2152, y: 646, w: 500, h: 391, cap: "Paroles\nvisual identity", cats: "visual identity\nbrand voice" },
   { slug: "showcase",       title: "Fotis | Personal projects",                     image: "images/showcase.jpg",       bg: "#d20607", x: 3076, y: 693, w: 496, h: 496, cap: "Fotis\npersonal projects", cats: "3D motion\nkinetic typography\nanimation" },
   { slug: "blak-aviation",  title: "BLAK Aviation | Aircraft icon design",          image: "images/blak-aviation.jpg",  bg: "#1f1f1f", x: 3056, y: 1518, w: 463, h: 347, cap: "Blak aviation\nillustration system", cats: "icon design\nillustration" },
-  { slug: "life-in-the-folds", title: "life in the folds | Editorial, typeface design", image: "images/life-in-the-folds.jpg", bg: "#1a0d0d", x: 2696, y: 2175, w: 360, h: 492, cap: "Life in the folds\neditorial", cats: "editorial\ntypeface design" }
+  { slug: "life-in-the-folds", title: "life in the folds | Editorial, typeface design", image: "images/life-in-the-folds.jpg", bg: "#000", x: 2696, y: 2175, w: 360, h: 492, cap: "Life in the folds\neditorial", cats: "editorial\ntypeface design" }
 ];
