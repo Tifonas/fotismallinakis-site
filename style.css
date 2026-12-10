@@ -9,7 +9,7 @@
   /* Type scale: --cap is the biggest text (nav, project text). 26px large screens, 20px tablet, 15px phone.
      Every other size follows it in the same ratio; leading is always size + 2px. */
   --cap: 26px;
-  --capH: max(11px, calc(var(--cap) * 0.65));   /* homepage captions */
+  --capH: max(14.3px, calc(var(--cap) * 0.845));   /* homepage captions */
   --foot: max(11px, calc(var(--cap) * 0.6));    /* footer */
 }
 @media (max-width: 1279px) { :root { --cap: 20px; } }
@@ -232,7 +232,7 @@ html.whitetop .foot { color: #8a8a8a; }
 @media (max-width: 700px) { :root { --bar: 15px; } }
 .bar a { font-size: var(--bar); line-height: calc(var(--bar) + 2px); }
 /* Screens 1280px and wider: descriptions, story, contact and prev/next 20px; captions and footer 14px. */
-@media (min-width: 1280px) { :root { --cap: 20px; --capH: 14px; --foot: 14px; } }
+@media (min-width: 1280px) { :root { --cap: 20px; --capH: 18.2px; --foot: 14px; } }
 
 
 /* Paroles: scroll-scrubbed lettering (design box 1440 x 960, cream page colour behind it) */
