@@ -89,7 +89,7 @@
       <img class="lg lg-m" src="images/paroles-logo-final.svg" alt="" style="left:31.6826%;top:43.2796%;width:40.1229%;height:14.8019%">
     </div>
     <div class="pl fullbleed" id="pbars" role="img" aria-label="Three Paroles wordmarks on blue bars with a mouth, a hand writing and an ear inside the speech bubble" style="grid-column: 1 / -1; grid-row: 6; aspect-ratio: 1440 / 830; background: #fff">
-      <i class="bb" data-row="0" style="left:12.9861%;top:12.5301%;width:87.2917%;height:15.9036%;transform-origin:25.3% 50%"></i><i class="bb" data-row="1" style="left:12.9861%;top:41.0843%;width:74.0278%;height:16.1446%;transform-origin:52.3% 50%"></i><i class="bb" data-row="2" style="left:-0.2778%;top:70.2410%;width:87.2917%;height:15.9036%;transform-origin:37.2% 50%"></i>
+      <i class="bb" data-row="0" data-la="187" data-wa="1257" data-lb="482" data-wb="501" style="top:12.5301%;height:15.9036%;left:12.9861%;width:87.2917%"></i><i class="bb" data-row="1" data-la="187" data-wa="1066" data-lb="368" data-wb="620" style="top:41.0843%;height:16.1446%;left:12.9861%;width:74.0278%"></i><i class="bb" data-row="2" data-la="-4" data-wa="1257" data-lb="483" data-wb="335" style="top:70.2410%;height:15.9036%;left:-0.2778%;width:87.2917%"></i>
       <img class="bl" src="images/paroles-bars-layer.webp" alt="" loading="lazy">
     </div>
     <div class="pl fullbleed" id="pchart" role="img" aria-label="Chart titled Months from zero to B2 comparing one student&rsquo;s result with competitors" style="grid-column: 1 / -1; grid-row: 7; aspect-ratio: 1440 / 800; background: #fff1ea">
@@ -164,18 +164,20 @@
   var blocks=[];
   var lg=document.getElementById("plogos");
   if(lg){ var l=lg.querySelector(".lg-l"), r=lg.querySelector(".lg-r"), m=lg.querySelector(".lg-m");
-    blocks.push({box:lg,total:DUR,apply:function(t){var e=q(t,0);
+    blocks.push({box:lg,lead:.5,total:DUR,apply:function(t){var e=q(t,0);
       l.style.transform="scale("+(1-e)+")"; r.style.transform="scale("+(1-e)+")"; m.style.transform="scale("+(S0+(1-S0)*e)+")";}}); }
   var bb=document.getElementById("pbars");
-  if(bb){ var B=bb.querySelectorAll(".bb");
-    blocks.push({box:bb,total:DUR+2*GAP,apply:function(t){for(var i=0;i<B.length;i++) B[i].style.transform="scaleX("+q(t,i*GAP)+")";}}); }
+  if(bb){ var B=[].slice.call(bb.querySelectorAll(".bb"));
+    blocks.push({box:bb,lead:.5,total:DUR+2*GAP,apply:function(t){B.forEach(function(el,i){var e=q(t,i*GAP),d=el.dataset,
+      l=+d.lb+(+d.la-+d.lb)*e, w=+d.wb+(+d.wa-+d.wb)*e;
+      el.style.left=(l/1440*100)+"%"; el.style.width=(w/1440*100)+"%";});}}); }
   var ch=document.getElementById("pchart");
   if(ch){ var C=ch.querySelectorAll(".cb"), K=ch.querySelector(".br");
     blocks.push({box:ch,total:DUR+3*GAP,apply:function(t){for(var i=0;i<C.length;i++) C[i].style.transform="scaleX("+q(t,i*GAP)+")";
       K.style.transform="scaleY("+q(t,3*GAP)+")";}}); }
   var ticking=false;
   function update(){ ticking=false; var vh=window.innerHeight;
-    blocks.forEach(function(b){ var r=b.box.getBoundingClientRect(), c=r.top+r.height/2, p=Math.min(1,Math.max(0,(vh-c)/(vh*0.55)));
+    blocks.forEach(function(b){ var r=b.box.getBoundingClientRect(), c=r.top+r.height/2, p=Math.min(1,Math.max(0,(vh*(1+(b.lead||0)*0.26)-c)/(vh*0.55)));
       b.apply(p*b.total); }); }
   function req(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
   window.addEventListener("scroll",req,{passive:true}); window.addEventListener("resize",req); update();
