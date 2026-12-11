@@ -21,10 +21,18 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
-<style>html.project body { background: #62992d; } .project .info .name, .project .info .details, .project .info .details a { color: #fff; } .project .pn a, .project .pn a span { color: #000; } .project .hero.missing, .project .hero { --tile-bg: #e2d6d6; }
-.bstage { position: relative; width: 100vw; width: 100cqw; justify-self: center; aspect-ratio: 1440 / 4900; }
-.bstage .bpath { position: absolute; height: auto; display: block; }
-.bstage .bi { position: absolute; background: #cf8e8e; display: block; }</style>
+<style>.project .hero.missing, .project .hero { --tile-bg: #38c6fe; }
+.scene { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--gutter); margin-bottom: 45px; }
+.scene .sm { grid-column: span 6; aspect-ratio: 525 / 333; overflow: hidden; background: #e9e9ee; }
+.scene .sm img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.scene .big { grid-column: 1 / -1; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #e9e9ee; cursor: pointer; }
+.scene .big img, .scene .big video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.scene .big video { opacity: 0; transition: opacity .2s; }
+.scene .big.on video { opacity: 1; }
+.scene .big .pm { position: absolute; right: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 2px 8px rgba(0,0,0,.18); display: flex; align-items: center; justify-content: center; transition: opacity .2s; pointer-events: none; }
+.scene .big .pm::before { content: ""; margin-left: 4px; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent #000; }
+.scene .big.on .pm { opacity: 0; }
+@media (max-width: 700px) { .scene .sm { grid-column: 1 / -1; } .scene { margin-bottom: 24px; } }</style>
 </head>
 <body class="project">
 <header class="bar">
@@ -47,9 +55,13 @@
     </div>
   </section>
 
-  <section class="bstage fullbleed" style="grid-column: 1 / -1" aria-label="Siege of Vienna storyboard frames"><svg class="bpath" viewBox="0 0 1312 3637" fill="none" style="left:4.410%;top:1.929%;width:91.111%" aria-hidden="true"><path d="M196.912 3577.5H1115.09C1190.98 3577.5 1252.5 3516 1252.5 3440.13V2835.36C1252.5 2759.49 1190.98 2697.99 1115.09 2697.99H196.912C121.021 2697.99 59.5 2636.49 59.5 2560.62V1955.85C59.5 1879.98 121.021 1818.48 196.912 1818.48H1115.09C1190.98 1818.48 1252.5 1756.98 1252.5 1681.11V1076.34C1252.5 1000.47 1190.98 938.973 1115.09 938.973H196.912C121.021 938.973 59.5 877.472 59.5 801.606V196.867C59.5 121.001 121.021 59.5 196.912 59.5H1115.09" stroke="#fff" stroke-width="119" stroke-miterlimit="10"/></svg><i class="bi" style="left:20.208%;top:0.143%;width:26.667%;height:5.224%"></i><i class="bi" style="left:52.153%;top:0.143%;width:26.667%;height:5.224%"></i><i class="bi" style="left:20.208%;top:18.429%;width:26.667%;height:5.224%"></i><i class="bi" style="left:52.153%;top:18.429%;width:26.667%;height:5.224%"></i><i class="bi" style="left:26.875%;top:7.388%;width:20.625%;height:4.041%"></i><i class="bi" style="left:51.528%;top:7.388%;width:20.625%;height:4.041%"></i><i class="bi" style="left:26.875%;top:12.367%;width:20.625%;height:4.041%"></i><i class="bi" style="left:51.528%;top:12.367%;width:20.625%;height:4.041%"></i><i class="bi" style="left:20.208%;top:36.388%;width:26.667%;height:5.224%"></i><i class="bi" style="left:52.153%;top:36.388%;width:26.667%;height:5.224%"></i><i class="bi" style="left:20.208%;top:54.673%;width:26.667%;height:5.224%"></i><i class="bi" style="left:52.153%;top:54.673%;width:26.667%;height:5.224%"></i><i class="bi" style="left:26.875%;top:43.633%;width:20.625%;height:4.041%"></i><i class="bi" style="left:51.528%;top:43.633%;width:20.625%;height:4.041%"></i><i class="bi" style="left:26.875%;top:48.612%;width:20.625%;height:4.041%"></i><i class="bi" style="left:51.528%;top:48.612%;width:20.625%;height:4.041%"></i><i class="bi" style="left:20.208%;top:72.061%;width:26.667%;height:5.224%"></i><i class="bi" style="left:52.153%;top:72.061%;width:26.667%;height:5.224%"></i><i class="bi" style="left:20.208%;top:90.347%;width:26.667%;height:5.224%"></i><i class="bi" style="left:52.153%;top:90.347%;width:26.667%;height:5.224%"></i><i class="bi" style="left:26.875%;top:79.306%;width:20.625%;height:4.041%"></i><i class="bi" style="left:51.528%;top:79.306%;width:20.625%;height:4.041%"></i><i class="bi" style="left:26.875%;top:84.286%;width:20.625%;height:4.041%"></i><i class="bi" style="left:51.528%;top:84.286%;width:20.625%;height:4.041%"></i></section>
   <section class="blocks grid" style="grid-column: 1 / -1">
-    <div class="ph video" style="grid-column: 1 / span 12; grid-row: 1; aspect-ratio: 16 / 9"><iframe src="https://www.youtube-nocookie.com/embed/GlfKbvoLhCc?rel=0" title="Beyond Podcast explainer videos showreel" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="scene" style="grid-column: 1 / -1">
+      <div class="sm"><img src="images/beyond-scene1-storyboard.jpg" width="1050" height="666" alt="Storyboard frame: September 1683, smoke over a city" loading="lazy"></div>
+      <div class="sm"><img src="images/beyond-scene1-reference.jpg" width="1050" height="666" alt="Reference: 17th-century engraving of Vienna and its bastions" loading="lazy"></div>
+      <div class="big" data-src="images/beyond-scene1.mp4" role="button" tabindex="0" aria-label="Play the animated scene"><img src="images/beyond-scene1-still.jpg" width="1600" height="900" alt="Final illustration of the scene" loading="lazy"><video muted loop playsinline preload="none" poster="images/beyond-scene1-still.jpg"></video><span class="pm" aria-hidden="true"></span></div>
+    </div>
+    <div class="ph video" style="grid-column: 1 / span 12; aspect-ratio: 16 / 9"><iframe src="https://www.youtube-nocookie.com/embed/GlfKbvoLhCc?rel=0" title="Beyond Podcast explainer videos showreel" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
   </section>
 
   <nav class="pn grid" style="grid-column: 1 / -1">
@@ -67,6 +79,28 @@
   document.addEventListener("keydown", function (e) { if (e.key === "g" || e.key === "G") document.documentElement.classList.toggle("show-grid"); });
   var w = window.innerWidth;
   document.documentElement.style.setProperty("--s", w < 700 ? 0.5 : Math.min(1, Math.max(0.5, w / 2400)));
+</script>
+<script>
+/* Scene videos: play only while hovered (mouse); tap toggles on touch. Video file loads on first interaction. */
+(function(){
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hover=window.matchMedia&&matchMedia("(hover: hover) and (pointer: fine)").matches;
+  [].forEach.call(document.querySelectorAll(".scene .big"),function(box){
+    var v=box.querySelector("video"),loaded=false;
+    function load(){ if(!loaded){ v.src=box.dataset.src; v.load(); loaded=true; } }
+    function play(){ if(reduce) return; load(); box.classList.add("on"); var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+    function stop(){ box.classList.remove("on"); v.pause(); }
+    function reset(){ try{ v.currentTime=0; }catch(e){} }
+    if(hover){
+      box.addEventListener("mouseenter",play);
+      box.addEventListener("mouseleave",function(){ stop(); setTimeout(reset,220); });
+    } else {
+      box.addEventListener("click",function(){ if(box.classList.contains("on")){ stop(); setTimeout(reset,220); } else play(); });
+    }
+    box.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); box.classList.contains("on")?(stop(),setTimeout(reset,220)):play(); } });
+    box.addEventListener("focus",function(){ if(hover) load(); });
+  });
+})();
 </script>
 </body>
 </html>
