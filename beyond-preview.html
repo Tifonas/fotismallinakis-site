@@ -22,17 +22,19 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <style>.project .hero.missing, .project .hero { --tile-bg: #38c6fe; }
-.scene { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--gutter); margin-bottom: 45px; }
+.stitle { font-size: 50px; line-height: 63px; font-weight: 400; margin: 218px 0 -2px; }
+.scene { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--gutter); margin-bottom: 176px; }
 .scene .sm { grid-column: span 6; aspect-ratio: 525 / 333; overflow: hidden; background: #e9e9ee; }
 .scene .sm img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .scene .big { grid-column: 1 / -1; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #e9e9ee; cursor: pointer; }
 .scene .big img, .scene .big video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .scene .big video { opacity: 0; transition: opacity .2s; }
 .scene .big.on video { opacity: 1; }
+.scene .big.still { cursor: default; }
 .scene .big .pm { position: absolute; right: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 2px 8px rgba(0,0,0,.18); display: flex; align-items: center; justify-content: center; transition: opacity .2s; pointer-events: none; }
 .scene .big .pm::before { content: ""; margin-left: 4px; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent #000; }
 .scene .big.on .pm { opacity: 0; }
-@media (max-width: 700px) { .scene .sm { grid-column: 1 / -1; } .scene { margin-bottom: 24px; } }</style>
+@media (max-width: 700px) { .scene .sm { grid-column: 1 / -1; } .scene { margin-bottom: 80px; } .stitle { margin-top: 120px; font-size: 32px; line-height: 40px; } }</style>
 </head>
 <body class="project">
 <header class="bar">
@@ -56,12 +58,53 @@
   </section>
 
   <section class="blocks grid" style="grid-column: 1 / -1">
-    <div class="scene" style="grid-column: 1 / -1">
-      <div class="sm"><img src="images/beyond-scene1-storyboard.jpg" width="1050" height="666" alt="Storyboard frame: September 1683, smoke over a city" loading="lazy"></div>
-      <div class="sm"><img src="images/beyond-scene1-reference.jpg" width="1050" height="666" alt="Reference: 17th-century engraving of Vienna and its bastions" loading="lazy"></div>
-      <div class="big" data-src="images/beyond-scene1.mp4" role="button" tabindex="0" aria-label="Play the animated scene"><img src="images/beyond-scene1-still.jpg" width="1600" height="900" alt="Final illustration of the scene" loading="lazy"><video muted loop playsinline preload="none" poster="images/beyond-scene1-still.jpg"></video><span class="pm" aria-hidden="true"></span></div>
-    </div>
     <div class="ph video" style="grid-column: 1 / span 12; aspect-ratio: 16 / 9"><iframe src="https://www.youtube-nocookie.com/embed/GlfKbvoLhCc?rel=0" title="Beyond Podcast explainer videos showreel" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <h2 class="stitle" style="grid-column: 1 / -1">storyboards</h2>
+    <div class="scene" style="grid-column: 1 / -1">
+      <div class="sm"><img src="images/beyond-v1-l.jpg" width="1050" height="666" alt="Storyboard frame for scene 1" loading="lazy"></div>
+      <div class="sm" style="background:#b9b9b9"></div>
+      <div class="big" data-src="images/beyond-v1.mp4" role="button" tabindex="0" aria-label="Play animated scene 1"><img src="images/beyond-v1-still.jpg" width="1600" height="900" alt="Final illustration, scene 1" loading="lazy"><video muted loop playsinline preload="none" poster="images/beyond-v1-still.jpg"></video><span class="pm" aria-hidden="true"></span></div>
+    </div>
+    <div class="scene" style="grid-column: 1 / -1">
+      <div class="sm"><img src="images/beyond-v2-l.jpg" width="1050" height="666" alt="Storyboard frame for scene 2" loading="lazy"></div>
+      <div class="sm"><img src="images/beyond-v2-r.jpg" width="1050" height="666" alt="Reference image for scene 2" loading="lazy"></div>
+      <div class="big" data-src="images/beyond-v2.mp4" role="button" tabindex="0" aria-label="Play animated scene 2"><img src="images/beyond-v2-still.jpg" width="1600" height="900" alt="Final illustration, scene 2" loading="lazy"><video muted loop playsinline preload="none" poster="images/beyond-v2-still.jpg"></video><span class="pm" aria-hidden="true"></span></div>
+    </div>
+    <div class="scene" style="grid-column: 1 / -1">
+      <div class="sm"><img src="images/beyond-v3-l.jpg" width="1050" height="666" alt="Storyboard frame for scene 3" loading="lazy"></div>
+      <div class="sm"><img src="images/beyond-v3-r.jpg" width="1050" height="666" alt="Reference image for scene 3" loading="lazy"></div>
+      <div class="big" data-src="images/beyond-v3.mp4" role="button" tabindex="0" aria-label="Play animated scene 3"><img src="images/beyond-v3-still.jpg" width="1600" height="900" alt="Final illustration, scene 3" loading="lazy"><video muted loop playsinline preload="none" poster="images/beyond-v3-still.jpg"></video><span class="pm" aria-hidden="true"></span></div>
+    </div>
+    <div class="scene" style="grid-column: 1 / -1">
+      <div class="sm"><img src="images/beyond-v4-l.jpg" width="1050" height="666" alt="Storyboard frame for scene 4" loading="lazy"></div>
+      <div class="sm"><img src="images/beyond-v4-r.jpg" width="1050" height="666" alt="Reference image for scene 4" loading="lazy"></div>
+      <div class="big" data-src="images/beyond-v4.mp4" role="button" tabindex="0" aria-label="Play animated scene 4"><img src="images/beyond-v4-still.jpg" width="1600" height="900" alt="Final illustration, scene 4" loading="lazy"><video muted loop playsinline preload="none" poster="images/beyond-v4-still.jpg"></video><span class="pm" aria-hidden="true"></span></div>
+    </div>
+    <div class="scene" style="grid-column: 1 / -1">
+      <div class="sm" style="background:#e6dfd6"></div>
+      <div class="sm"><img src="images/beyond-v5-r.jpg" width="1050" height="666" alt="Reference image for scene 5" loading="lazy"></div>
+      <div class="big still"><img src="images/beyond-v5-big.jpg" width="2130" height="1198" alt="Final illustration, scene 5" loading="lazy"></div>
+    </div>
+    <div class="scene" style="grid-column: 1 / -1">
+      <div class="sm" style="background:#e6dfd6"></div>
+      <div class="sm"><img src="images/beyond-v6-r.jpg" width="1050" height="666" alt="Reference image for scene 6" loading="lazy"></div>
+      <div class="big still"><img src="images/beyond-v6-big.jpg" width="2130" height="1198" alt="Final illustration, scene 6" loading="lazy"></div>
+    </div>
+    <div class="scene" style="grid-column: 1 / -1">
+      <div class="sm"><img src="images/beyond-v7-l.jpg" width="1050" height="666" alt="Storyboard frame for scene 7" loading="lazy"></div>
+      <div class="sm"><img src="images/beyond-v7-r.jpg" width="1050" height="666" alt="Reference image for scene 7" loading="lazy"></div>
+      <div class="big" data-src="images/beyond-v7.mp4" role="button" tabindex="0" aria-label="Play animated scene 7"><img src="images/beyond-v7-still.jpg" width="1600" height="900" alt="Final illustration, scene 7" loading="lazy"><video muted loop playsinline preload="none" poster="images/beyond-v7-still.jpg"></video><span class="pm" aria-hidden="true"></span></div>
+    </div>
+    <div class="scene" style="grid-column: 1 / -1">
+      <div class="sm"><img src="images/beyond-v8-l.jpg" width="1050" height="666" alt="Storyboard frame for scene 8" loading="lazy"></div>
+      <div class="sm"><img src="images/beyond-v8-r.jpg" width="1050" height="666" alt="Reference image for scene 8" loading="lazy"></div>
+      <div class="big" data-src="images/beyond-v8.mp4" role="button" tabindex="0" aria-label="Play animated scene 8"><img src="images/beyond-v8-still.jpg" width="1600" height="900" alt="Final illustration, scene 8" loading="lazy"><video muted loop playsinline preload="none" poster="images/beyond-v8-still.jpg"></video><span class="pm" aria-hidden="true"></span></div>
+    </div>
+    <div class="scene" style="grid-column: 1 / -1">
+      <div class="sm"><img src="images/beyond-v9-l.jpg" width="1050" height="666" alt="Storyboard frame for scene 9" loading="lazy"></div>
+      <div class="sm"><img src="images/beyond-v9-r.jpg" width="1050" height="666" alt="Reference image for scene 9" loading="lazy"></div>
+      <div class="big" data-src="images/beyond-v9.mp4" role="button" tabindex="0" aria-label="Play animated scene 9"><img src="images/beyond-v9-still.jpg" width="1600" height="900" alt="Final illustration, scene 9" loading="lazy"><video muted loop playsinline preload="none" poster="images/beyond-v9-still.jpg"></video><span class="pm" aria-hidden="true"></span></div>
+    </div>
   </section>
 
   <nav class="pn grid" style="grid-column: 1 / -1">
@@ -85,7 +128,7 @@
 (function(){
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hover=window.matchMedia&&matchMedia("(hover: hover) and (pointer: fine)").matches;
-  [].forEach.call(document.querySelectorAll(".scene .big"),function(box){
+  [].forEach.call(document.querySelectorAll(".scene .big[data-src]"),function(box){
     var v=box.querySelector("video"),loaded=false;
     function load(){ if(!loaded){ v.src=box.dataset.src; v.load(); loaded=true; } }
     function play(){ if(reduce) return; load(); box.classList.add("on"); var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
