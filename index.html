@@ -147,8 +147,12 @@
     items.forEach(function (it) { if (it.bw && !it.bw.broken) it.bw.style.opacity = bwv; });
   }
 
-  function start() { if (!running) { running = true; last = 0; requestAnimationFrame(tick); } }
+  var lastTickAt = 0;
+  // Watchdog: iOS can freeze or drop a pending animation frame (page restored from the back button, tab switch, screen lock).
+  // If the loop says it is running but has not ticked for 120ms, it is stuck: restart it.
+  function start() { var now = performance.now(); if (!running || now - lastTickAt > 120) { running = true; last = 0; lastTickAt = now; requestAnimationFrame(tick); } }
   function tick(t) {
+    lastTickAt = performance.now();
     var dt = last ? Math.min(50, t - last) : 16.7; last = t;
     var k = 1 - Math.pow(1 - (reduce ? 0.5 : follow), dt / 16.7);
     var px = cx, py = cy;
@@ -166,6 +170,11 @@
   tx = mx = cx = homeX(); ty = my = cy = homeY();
   canvas.style.transform = "translate3d(" + cx + "px," + cy + "px,0)";
   window.addEventListener("resize", function () { layout(); tx = clampX(tx); ty = clampY(ty); start(); });
+  // Back button / returning to the tab: measure again and restart the loop from scratch
+  function wake() { running = false; drag = null; layout(); tx = clampX(tx); ty = clampY(ty); mx = tx; my = ty; start(); }
+  window.addEventListener("pageshow", wake);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) wake(); });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { layout(); tx = clampX(tx); ty = clampY(ty); start(); });
 
   // Mouse: cursor position decides what you see; the canvas slides the opposite way
   window.addEventListener("pointermove", function (e) {
@@ -177,7 +186,7 @@
   var drag = null, moved = 0;
   vp.addEventListener("pointerdown", function (e) {
     if (e.pointerType === "mouse") return;
-    drag = { x: e.clientX, y: e.clientY }; moved = 0; follow = FOLLOW_TOUCH;
+    drag = { x: e.clientX, y: e.clientY }; moved = 0; follow = FOLLOW_TOUCH; start();
   });
   window.addEventListener("pointermove", function (e) {
     if (!drag || e.pointerType === "mouse") return;

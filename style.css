@@ -37,7 +37,7 @@ a { color: inherit; text-decoration: none; }
 .item { position: absolute; display: block; }
 .item .box { display: block; position: relative; width: 100%; background: var(--tile-bg); overflow: hidden; }
 .item img { display: block; width: 100%; height: 100%; object-fit: cover;
-  -webkit-user-drag: none; user-select: none; }
+  -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 /* Black and white copy sits on top and fades in while the canvas moves */
 .item canvas.bw { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   opacity: 0; pointer-events: none; will-change: opacity; }
