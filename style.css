@@ -74,7 +74,7 @@ html.project, html.project body { overflow: auto; overflow-x: hidden; height: au
 html.project body { background: #fff; }
 .project main { padding: calc(75px * var(--s)) 0 80px; }
 .project .details a { text-decoration: underline; }
-.project main.grid { min-height: 4000px; align-content: start; }
+.project main.grid { align-content: start; }
 .project .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
 /* On wide screens the grid is exactly 1065px; on narrow screens the columns shrink */
 .project main.grid { width: min(var(--grid-w), calc(100% - 32px)); margin-inline: auto; }
