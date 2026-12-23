@@ -1,10 +1,15 @@
 (function () {
-  var N = 5, PER = 0.65, HOLD = 0.4;                       // same rhythm as the reference: 65vh of scroll per card
+  var N = 5, PER = 0.65, HOLD = 0.4, OUT = 2.4, S3 = 3.4, TL = N + HOLD + OUT + S3;                       // same rhythm as the reference: 65vh of scroll per card
   var TILT = [-1.5, 1, -0.8, 1.8, -1.2];                    // tilt while rising, straight when landed (as in Figma); all 0 = no tilt
   var hero = document.getElementById('hero'), stack = document.getElementById('stack'), stage = document.getElementById('stage');
-  var bub = document.getElementById('bub'), tt = document.getElementById('tt');
+  var bub = document.getElementById('bub');
+  var s3 = document.getElementById('s3'), s3bg = document.getElementById('s3bg'), s3in = document.getElementById('s3in'), s3fill = document.getElementById('s3fill');
+  var pcs = [].slice.call(document.querySelectorAll('.pc')), PC = pcs.length;
+  var lK, lT;
+  var lastCard, lastR, ink = 0.5;
   var cards = [].slice.call(stage.querySelectorAll('.card'));
-  var vw, vh, tops = [], stackTop = 0, stackH = 0;
+  var vw, vh, tops = [], stackTop = 0, stackH = 0, cw = 504, step = 80, pad = 24, lscale = 40;
+  lastCard = cards[N - 1]; lastR = lastCard.querySelector('.r'); lK = lastCard.querySelector('.l:not(.lt)'); lT = lastCard.querySelector('.lt');
 
   function layout() {
     vw = document.documentElement.clientWidth; vh = window.innerHeight;
@@ -17,24 +22,110 @@
       tops[i] = bottom - h;
       c.style.left = left + 'px'; c.style.width = 1065 * s + 'px'; c.style.height = h + 'px'; c.style.top = tops[i] + 'px';
     });
+    stack.style.height = vh * (1 + PER * TL) + 'px';
+    step = vw < 900 ? 28 : 80; pad = vw < 900 ? 16 : Math.min(48, Math.max(16, vw * 0.03)); cw = vw < 900 ? vw - 2 * pad - (PC - 1) * step : Math.min(640, Math.max(256, vw * 0.35));
+    pcs.forEach(function (p, i) { p.style.setProperty('--cw', cw + 'px'); p.style.left = (pad + i * step) + 'px'; });
+    lscale = Math.hypot(vw, vh) / (202.32 * s * 0.35) * 1.3;
     var r = stack.getBoundingClientRect();
     stackTop = r.top + window.scrollY; stackH = stack.offsetHeight;
     update();
   }
 
+  function cl(v) { return Math.min(1, Math.max(0, v)); }
   function update() {
     var y = window.scrollY;
-    if (y < hero.offsetHeight + 50) {                       // gentle parallax on the top section
-      bub.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0)';
-      tt.style.transform = 'translate3d(0,' + (y * 0.1).toFixed(1) + 'px,0)';
-    }
-    var prog = Math.min(1, Math.max(0, (y - stackTop) / (stackH - vh)));
-    var T = prog * (N + HOLD);
+    if (y < hero.offsetHeight + 50) bub.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0)';   // bubbles only: the typography stays still
+    var T = cl((y - stackTop) / (stackH - vh)) * TL;
+    var t = T - (N + HOLD);                                  // out phase clock
     for (var i = 0; i < N; i++) {
-      var p = Math.min(1, Math.max(0, T - i));              // card i rises while the timeline is between i and i+1
-      var e = 1 - (1 - p) * (1 - p);                        // power2.out
+      var p = cl(T - i);                                     // card i rises while the timeline is between i and i+1
+      var e = 1 - (1 - p) * (1 - p);                         // power2.out
       var dy = (1 - e) * (1.1 * vh - tops[i]);
+      if (i < N - 1 && t > 0) {                              // out phase: cards fly down, last one first
+        var q = cl((t - 0.1 * (N - 2 - i)) / 1.2);
+        dy += q * q * (1.1 * vh - tops[i]);                  // power2.in
+      }
       cards[i].style.transform = 'translate3d(0,' + dy.toFixed(2) + 'px,0) rotate(' + (TILT[i] * (1 - e)).toFixed(3) + 'deg)';
+    }
+    // last card: frame and text fade, its letter grows (K turns into T) and floods the screen purple
+    var f = cl(t / 0.6), g = cl((t - 0.6) / 1.5), k = 1 + (lscale - 1) * g * g;
+    lastCard.style.backgroundColor = 'rgba(255,255,255,' + (1 - f).toFixed(3) + ')';
+    lastCard.style.borderColor = 'rgba(90,35,117,' + (0.17 * (1 - f)).toFixed(3) + ')';
+    lastR.style.opacity = 1 - f;
+    var m = cl((g - 0.2) / 0.25);
+    lK.style.opacity = 1 - m; lT.style.opacity = m;
+    var tf = 'translateX(-50%) scale(' + k.toFixed(3) + ')';
+    lK.style.transform = tf; lT.style.transform = tf;
+    var on = t > 0.55;
+    s3.style.visibility = on ? 'visible' : 'hidden';
+    if (on) {
+      s3bg.style.opacity = cl((g - 0.55) / 0.4);
+      var sIn = cl((t - 1.9) / 1.3), eo = 1 - (1 - sIn) * (1 - sIn);
+      s3in.style.opacity = cl(sIn * 3);
+      s3in.style.transform = 'rotateX(' + (-50 * (1 - eo)).toFixed(2) + 'deg)';
+      var pr = cl((T - (N + HOLD + OUT)) / (S3 - 0.5)), d = cw + 24, total = vw + (PC - 1) * d;
+      s3fill.style.transform = 'scaleX(' + pr.toFixed(4) + ')';
+      for (var j = 0; j < PC; j++) pcs[j].style.transform = 'translate3d(' + Math.max(0, vw + j * d - total * pr).toFixed(1) + 'px,0,0)';
+    }
+  }
+
+
+  // Hover bubbles: small <-> big. On a row with black typography the bubble grows to the left, on any other row to the right.
+  var SMALL = 108.6, BIG = 258.5, svg = document.getElementById('bsv'), BB = [], act = null, mx = -1, my = -1, hovering = false;
+  function bd(x, y, w, h) {
+    var bb = h - 26.83, r = function (v) { return v.toFixed(2); };
+    return 'M' + r(x + w) + ' ' + r(y) + 'H' + r(x) + 'V' + r(y + h) + 'L' + r(x + 19.76) + ' ' + r(y + bb) + 'H' + r(x + w) + 'V' + r(y) + 'Z';
+  }
+  function ring(x, y, w, h) {
+    var bb = h - 26.83, r = function (v) { return v.toFixed(2); };
+    return 'M' + r(x + w - 11.76) + ' ' + r(y + bb - 12.43) + 'H' + r(x + 11.76) + 'V' + r(y + 12.43) + 'H' + r(x + w - 11.76) + 'V' + r(y + bb - 12.43) + 'Z';
+  }
+  [].slice.call(svg.querySelectorAll('.b')).forEach(function (g) {
+    var b = { g: g, bg: g.firstChild, rg: g.lastChild, x0: +g.dataset.x, y: +g.dataset.y, w0: +g.dataset.w, h: +g.dataset.h };
+    b.x = b.x0; b.w = b.w0; b.tx = b.x0; b.tw = b.w0; b.typo = false; BB.push(b);
+  });
+  function typoRows() {                                       // does this bubble row sit on a line of the black typography?
+    var u = svg.getBoundingClientRect().width / 1664 || 1, ts = [].slice.call(document.querySelectorAll('.t'));
+    BB.forEach(function (b) {
+      var top = b.y + 48, bot = top + b.h - 26.83, hit = false;
+      ts.forEach(function (t) { var a = t.offsetTop / u, z = (t.offsetTop + t.offsetHeight) / u; if (Math.min(bot, z) - Math.max(top, a) > 0.4 * (bot - top)) hit = true; });
+      b.typo = hit;
+    });
+  }
+  function setTarget(b, on) {
+    if (!on) { b.tx = b.x0; b.tw = b.w0; return; }
+    var W = b.w0 < 150 ? BIG : SMALL, dir = b.typo ? -1 : 1, xr = b.x0 + b.w0;
+    if (dir === 1 && b.x0 + W > 1664) dir = -1; else if (dir === -1 && xr - W < 0) dir = 1;   // edge of the canvas: grow the other way
+    b.tw = W; b.tx = dir === -1 ? xr - W : b.x0;
+  }
+  function pick() {
+    if (!hovering) return null;
+    var r = svg.getBoundingClientRect(), s = r.width / 1664, px = (mx - r.left) / s, py = (my - r.top) / s;
+    if (act && px >= act.x && px <= act.x + act.w && py >= act.y && py <= act.y + act.h) return act;     // stay on the one we are on
+    for (var i = BB.length - 1; i >= 0; i--) { var b = BB[i]; if (b !== act && px >= b.x0 && px <= b.x0 + b.w0 && py >= b.y && py <= b.y + b.h) return b; }
+    return null;
+  }
+  function onMove(e) {
+    if (e.pointerType === 'touch') return;
+    hovering = true; mx = e.clientX; my = e.clientY;
+    var n = pick();
+    if (n !== act) {
+      if (act) setTarget(act, false);
+      act = n;
+      if (act) { typoRows(); setTarget(act, true); svg.appendChild(act.g); }
+    }
+  }
+  hero.addEventListener('pointermove', onMove);
+  hero.addEventListener('pointerleave', function () { hovering = false; if (act) setTarget(act, false); act = null; });
+  function stepBubbles(dt) {
+    var k = 1 - Math.exp(-14 * dt);
+    for (var i = 0; i < BB.length; i++) {
+      var b = BB[i];
+      if (b.x === b.tx && b.w === b.tw) continue;
+      b.x += (b.tx - b.x) * k; b.w += (b.tw - b.w) * k;
+      if (Math.abs(b.tx - b.x) < 0.05 && Math.abs(b.tw - b.w) < 0.05) { b.x = b.tx; b.w = b.tw; }
+      var d = bd(b.x, b.y, b.w, b.h);
+      b.bg.setAttribute('d', d); b.rg.setAttribute('d', d + ring(b.x, b.y, b.w, b.h));
     }
   }
 
@@ -49,6 +140,7 @@
       if (Math.abs(target - cur) < 0.1) cur = target;
       own = true; window.scrollTo(0, cur);
     }
+    stepBubbles(dt);
     update();
     requestAnimationFrame(tick);
   }
@@ -64,8 +156,17 @@
       cur = target = window.scrollY;
     }, { passive: true });
   }
-  window.addEventListener('resize', function () { layout(); cur = target = window.scrollY; });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-  layout();
+  function measureInk() {                                   // scale about the ink centre of the glyph, not the line box
+    try {
+      var c = document.createElement('canvas').getContext('2d'); c.font = '100px "Gentium Plus"';
+      var m = c.measureText('Κ'), fa = m.fontBoundingBoxAscent / 100, fd = m.fontBoundingBoxDescent / 100;
+      var base = (1.4677 - (fa + fd)) / 2 + fa, mid = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 200;
+      ink = base - mid;                                      // em from the top of the line box
+    } catch (e) { ink = 0.75; }
+    [lK, lT].forEach(function (l) { l.style.setProperty('--oy', (ink * 222.48 * (parseFloat(stage.style.getPropertyValue('--cs')) || 1)).toFixed(1) + 'px'); });
+  }
+  window.addEventListener('resize', function () { layout(); measureInk(); cur = target = window.scrollY; });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); measureInk(); });
+  layout(); measureInk();
   requestAnimationFrame(tick);
 })();
