@@ -1,5 +1,5 @@
 (function () {
-  var N = 5, PER = 0.65, HOLD = 0.4, OUT = 2.4, S3 = 3.4, TL = N + HOLD + OUT + S3;                       // same rhythm as the reference: 65vh of scroll per card
+  var N = 5, PER = 0.65, HOLD = 0.4, OUT = 2.4, S3 = 3.4, TL = N + HOLD + OUT + S3 + 1.6;   // + the last 100vh while section 4 slides up over the pinned stage                       // same rhythm as the reference: 65vh of scroll per card
   var TILT = [-1.5, 1, -0.8, 1.8, -1.2];                    // tilt while rising, straight when landed (as in Figma); all 0 = no tilt
   var hero = document.getElementById('hero'), stack = document.getElementById('stack'), stage = document.getElementById('stage');
   var bub = document.getElementById('bub');
@@ -31,10 +31,14 @@
     update();
   }
 
+  var s4 = document.getElementById('s4');
+  document.getElementById('btt').addEventListener('click', function () { window.scrollTo(0, 0); });
   function cl(v) { return Math.min(1, Math.max(0, v)); }
   function update() {
     var y = window.scrollY;
     if (y < hero.offsetHeight + 50) bub.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0)';   // bubbles only: the typography stays still
+    var s4t = s4.getBoundingClientRect().top;                // section 4 tilts in as it arrives (rotationX -10 -> 0)
+    s4.style.transform = 'rotateX(' + (-10 * (1 - cl((vh - s4t) / vh))).toFixed(2) + 'deg)';
     var T = cl((y - stackTop) / (stackH - vh)) * TL;
     var t = T - (N + HOLD);                                  // out phase clock
     for (var i = 0; i < N; i++) {
