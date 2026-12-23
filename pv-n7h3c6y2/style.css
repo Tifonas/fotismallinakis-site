@@ -32,9 +32,8 @@ body{margin:0;background:var(--cream);color:#000;overflow-x:clip}
 .card .r.wrap{line-height:1.18}
 
 
-/* K -> T letter on the last card */
-.card .lt{opacity:0}
-.card .l{transform-origin:50% var(--oy,50%)}
+/* free-standing K that zooms and floods the screen (kept out of the card's layer so it stays crisp and cheap) */
+.zk{position:absolute;z-index:5;left:0;top:0;opacity:0;white-space:nowrap;text-align:center;line-height:1.4677;color:var(--purple);font-family:"Gentium Plus",Georgia,serif;pointer-events:none;transform:translateX(-50%);transform-origin:50% var(--oy,50%)}
 /* section 3: "Τα προγράμματα μας" */
 .s3{position:absolute;inset:0;z-index:20;perspective:1400px;pointer-events:none;visibility:hidden;overflow:hidden}
 .s3bg{position:absolute;inset:0;background:var(--purple);opacity:0}

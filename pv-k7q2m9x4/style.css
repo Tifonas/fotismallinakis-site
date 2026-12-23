@@ -6,7 +6,7 @@
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.logo{transition:none!important}}
 *{box-sizing:border-box}
 html{background:#fff1ea;-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100svh;background:#fff1ea;color:#000;font-family:Gidole,"Helvetica Neue",Arial,sans-serif;font-weight:400;overflow-x:clip;position:relative}
+body{display:flow-root;margin:0;min-height:100svh;background:#fff1ea;color:#000;font-family:Gidole,"Helvetica Neue",Arial,sans-serif;font-weight:400;overflow-x:clip;position:relative}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pmark{position:absolute;top:17px;left:max(16px,calc(50% - 515px));width:41px;height:63px}
 .menu{position:relative;width:clamp(220px,58vw,418px);aspect-ratio:418/550;margin:max(96px,30.9svh) auto 48px;container-type:inline-size}
@@ -32,4 +32,5 @@ body{margin:0;min-height:100svh;background:#fff1ea;color:#000;font-family:Gidole
 .x svg{width:100%;height:100%;display:block}
 .x:focus-visible{outline:2px solid #5A2375;outline-offset:2px}
 @media (max-width:640px){.pmark{display:none}}
+@media (max-width:1000px){.pmark.sub{display:none}}
 @media (max-width:700px){.panel{border-radius:40px}.x{top:12px;right:12px}}
