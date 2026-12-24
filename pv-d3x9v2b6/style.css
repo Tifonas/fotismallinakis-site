@@ -89,6 +89,28 @@ img{display:block}
 .ctx{padding:10svh var(--m);display:grid;grid-template-columns:repeat(4,1fr);gap:var(--m)}
 .ctx span{display:block;text-transform:uppercase;font-size:clamp(11px,.9vw,15px);margin-bottom:1em}
 .ctx p{margin:0;font-size:clamp(18px,1.8vw,30px);line-height:1.2}
+/* contact (single screen, no scroll) */
+body.cpage{overflow:hidden;height:100svh}
+.cs{position:fixed;inset:0;overflow:hidden;background:#b4b4b4}
+.cph{position:absolute;inset:0;background:#b4b4b4}
+.cbub{position:absolute;inset:0}
+.cbub svg{position:absolute;left:50%;top:50%;width:100vw;height:auto;transform:translate(-50%,-50%);overflow:visible}
+.cs .c{position:absolute;z-index:5;text-transform:uppercase;font-size:clamp(11px,.9vw,15px);letter-spacing:.01em;line-height:1}
+.cs .c.on{text-decoration:underline}
+.cs .tl{left:var(--m);top:calc(var(--m)*1.6)}
+.cs .tr{right:var(--m);top:calc(var(--m)*1.6)}
+.cs .bl{left:var(--m);bottom:calc(var(--m)*1.6)}
+.cs .br{right:var(--m);bottom:calc(var(--m)*1.6)}
+.cs .lg{left:50%;top:calc(var(--m)*1.1);transform:translateX(-50%)}
+.cs .lg img{width:clamp(24px,2.6vw,40px);height:auto}
+.ccard{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(36vw,92vw);aspect-ratio:1.6;background:var(--cream);padding:1.5vw;display:flex;flex-direction:column;font-size:clamp(11px,.95vw,16px);line-height:1.2;container-type:inline-size}
+.cch{display:flex;justify-content:space-between;font-size:1em}
+.cch b{font-weight:400;text-transform:uppercase;letter-spacing:.02em}
+.cct{margin:2.8em 0 0;max-width:30em}
+.ccl{margin:auto 0 0;display:flex;flex-direction:column;gap:.6em}
+.ccl div{display:flex;justify-content:space-between;gap:1em}
+.ccl dt{text-transform:uppercase;letter-spacing:.02em}
+.ccl dd{margin:0;text-align:right;text-transform:uppercase}
 /* footer */
 .ft{background:var(--p);color:var(--cream);padding:12svh var(--m) var(--m);display:flex;flex-direction:column;gap:12svh}
 .fl{display:flex;flex-direction:column}
@@ -98,6 +120,8 @@ img{display:block}
 .fb p{margin:0}
 @media (max-width:899px){
 :root{--m:16px;--sq:min(46vw,24svh)}
+.ccard{width:88vw;aspect-ratio:auto;min-height:62vw;padding:16px;font-size:13px}
+.cbub svg{width:max(100vw,165svh)}
 .hh{font-size:7vw}.ib{font-size:7vw;max-width:100%}.hp{height:100vw}.hp svg{width:10vw}.ir{grid-template-columns:1fr;min-height:0}.ir .ph{width:60%;justify-self:start}.intro{padding-top:8vw}.btn{font-size:7vw;border-radius:3vw;padding:1vw 5vw 2vw;margin-top:10vw}.cta h3{font-size:11vw}.cta p{max-width:100%}.btn.pb{margin-top:6vw}
 .stage{flex-direction:column}
 .half{width:100%;height:50%}
