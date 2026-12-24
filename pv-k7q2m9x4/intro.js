@@ -2,7 +2,7 @@
   var root = document.documentElement;
   if (!root.classList.contains('intro')) return;
   var ov = document.getElementById('intro'), box = document.getElementById('lt'), logo = document.querySelector('.logo.def');
-  var GREY = [236, 235, 231], CREAM = [253, 240, 233], SITE = [255, 241, 234];
+  var GREY = [255, 255, 255], CREAM = [253, 240, 233], SITE = [255, 241, 234];
   var END = 90, GLIDE = 1000, done = false;
   function rgb(a, b, t) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ')'; }
   function cl(v) { return Math.min(1, Math.max(0, v)); }

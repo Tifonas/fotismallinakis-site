@@ -37,9 +37,9 @@ body{display:flow-root;margin:0;min-height:100svh;background:#fff1ea;color:#000;
 
 /* intro: pale grey start, logo animation, glide to the home position, then everything else fades in */
 #intro{display:none}
-html.intro{background:#ecebe7}
-.intro body{background:#ecebe7}
-.intro #intro{display:block;position:fixed;inset:0;z-index:100;background:#ecebe7;overflow:hidden}
+html.intro{background:#fff}
+.intro body{background:#fff}
+.intro #intro{display:block;position:fixed;inset:0;z-index:100;background:#fff;overflow:hidden}
 #lt{position:absolute;inset:0}
 .intro .menu{z-index:101}
 .intro .pmark,.intro .menu a{opacity:0}
