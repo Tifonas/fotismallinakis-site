@@ -8,12 +8,11 @@ function upd(){
 tick=false;
 var vh=innerHeight;
 if(band){
-var r=band.getBoundingClientRect(),N=L.length,pos=cl(-r.top/vh,0,N-1),sq=L[0].offsetHeight;
+var r=band.getBoundingClientRect(),N=L.length,pos=cl(-r.top/vh,0,N-1),sqL=L[0].offsetHeight,sqR=Rr[0].offsetHeight;
 for(var k=0;k<N;k++){
 var t=k?cl(pos-(k-1),0,1):1,e=ease(t),half=document.querySelector('.half').offsetHeight;
-var y=(1-e)*(half/2+sq/2+4);
-var tr='translate3d(0,'+y+'px,0)';
-L[k].style.transform=tr;Rr[k].style.transform=tr;
+var yL=(1-e)*(half/2+sqL/2+4),yR=(1-e)*(half/2+sqR/2+4);
+L[k].style.transform='translate3d(0,'+yL+'px,0)';Rr[k].style.transform='translate3d(0,'+yR+'px,0)';
 var vis=t>0||k===0;L[k].style.visibility=Rr[k].style.visibility=vis?'visible':'hidden';
 B[k].style.opacity=k?e:1;
 }
