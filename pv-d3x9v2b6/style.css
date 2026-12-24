@@ -13,10 +13,10 @@ img{display:block}
 /* hero + intro */
 .hero{padding:0 var(--m) var(--m)}
 .wm{display:flex;justify-content:space-between;margin:0 -.4vw;font:400 25vw/1 "Gentium Plus",Georgia,serif;letter-spacing:-.03em;color:#202020}
-.hn{display:flex;justify-content:space-between;margin:2vw 0 7vw;text-transform:uppercase;font-size:clamp(11px,.9vw,15px)}
+.hn{display:flex;justify-content:space-between;margin:6vw 0 7vw;text-transform:uppercase;font-size:clamp(11px,.9vw,15px)}
 .hh{margin:0 0 7vw;font:400 4.1vw/1.1 "Gentium Plus",Georgia,serif;letter-spacing:-.01em}
-.hp{position:relative;height:52vw;display:flex;align-items:center;justify-content:space-between;padding:0 2vw;color:var(--cream);font-size:clamp(11px,.9vw,15px)}
-.hp img{position:absolute;left:50%;top:50%;width:11vw;height:auto;transform:translate(-50%,-50%);filter:brightness(0) invert(1)}
+.hp{position:relative;height:52vw;display:flex;align-items:flex-start;justify-content:space-between;padding:calc(52vw*.36) 2vw 0;color:var(--cream);font-size:clamp(11px,.9vw,15px)}
+.hp img{position:absolute;left:50%;top:62%;width:11vw;height:auto;transform:translate(-50%,-50%);filter:brightness(0) invert(1)}
 .intro{padding:12vw var(--m) 9vw}
 .ib{margin:0;font:400 4.1vw/1.1 "Gentium Plus",Georgia,serif;letter-spacing:-.01em;max-width:92%}
 .ir{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--m);margin-top:9vw;align-items:end}
