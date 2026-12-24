@@ -17,7 +17,7 @@ L[k].style.transform=tr;Rr[k].style.transform=tr;
 var vis=t>0||k===0;L[k].style.visibility=Rr[k].style.visibility=vis?'visible':'hidden';
 B[k].style.opacity=k?e:1;
 }
-tb.classList.toggle('on',r.bottom<vh*.25);
+var pinned=r.top<=0&&r.bottom>vh*1.25,hh=document.getElementById('hero').getBoundingClientRect();tb.classList.toggle('on',hh.bottom<vh*.6&&!pinned);
 }
 var els=document.elementsFromPoint(innerWidth/2,28),th='dark';
 for(var i=0;i<els.length;i++){var n=els[i].closest&&els[i].closest('[data-nav]');if(n&&n!==tb){th=n.getAttribute('data-nav');break}}
