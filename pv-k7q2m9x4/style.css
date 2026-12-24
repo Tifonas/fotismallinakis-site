@@ -35,11 +35,11 @@ body{display:flow-root;margin:0;min-height:100svh;background:#fff1ea;color:#000;
 @media (max-width:1000px){.pmark.sub{display:none}}
 @media (max-width:700px){.panel{border-radius:40px}.x{top:12px;right:12px}}
 
-/* intro: black start, logo animation, glide to the home position, then everything else fades in */
+/* intro: pale grey start, logo animation, glide to the home position, then everything else fades in */
 #intro{display:none}
-html.intro{background:#000}
-.intro body{background:#000}
-.intro #intro{display:block;position:fixed;inset:0;z-index:100;background:#000;overflow:hidden}
+html.intro{background:#ecebe7}
+.intro body{background:#ecebe7}
+.intro #intro{display:block;position:fixed;inset:0;z-index:100;background:#ecebe7;overflow:hidden}
 #lt{position:absolute;inset:0}
 .intro .menu{z-index:101}
 .intro .pmark,.intro .menu a{opacity:0}

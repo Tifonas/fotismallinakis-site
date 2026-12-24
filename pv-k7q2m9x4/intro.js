@@ -3,7 +3,7 @@
   if (!root.classList.contains('intro')) return;
   var ov = document.getElementById('intro'), box = document.getElementById('lt'), logo = document.querySelector('.logo.def');
   var GREY = [236, 235, 231], CREAM = [253, 240, 233], SITE = [255, 241, 234];
-  var HOLD = 300, FADE = 400, END = 90, GLIDE = 1000, done = false;
+  var END = 90, GLIDE = 1000, done = false;
   function rgb(a, b, t) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ')'; }
   function cl(v) { return Math.min(1, Math.max(0, v)); }
   function finish() { if (done) return; done = true; root.classList.remove('intro', 'glide'); root.classList.add('rev'); if (ov.parentNode) ov.parentNode.removeChild(ov); logo.style.transform = ''; logo.style.transition = ''; }
@@ -29,9 +29,6 @@
     var an = lottie.loadAnimation({ container: box, renderer: 'svg', loop: false, autoplay: false, animationData: data, rendererSettings: { preserveAspectRatio: 'xMidYMid slice' } });
     an.addEventListener('enterFrame', function (e) { if (e.currentTime >= 59) { ov.style.transition = 'none'; ov.style.background = rgb(GREY, CREAM, cl((e.currentTime - 59) / 25)); } });
     an.addEventListener('complete', glide);
-    setTimeout(function () {
-      ov.style.transition = 'background-color ' + FADE + 'ms linear'; ov.style.background = rgb(GREY, GREY, 0);
-      an.playSegments([0, END], true);
-    }, HOLD);
+    an.playSegments([0, END], true);
   }).catch(finish);
 })();
