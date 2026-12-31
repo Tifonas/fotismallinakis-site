@@ -11,22 +11,18 @@ a{color:inherit;text-decoration:none}
 em{font-style:italic}
 img{display:block}
 .ph{background:var(--ph)}
-/* hero (absolute layout in vw, from the Figma frame 1440x1875) */
-.hero{position:relative;height:130.2083vw;overflow:clip;background:var(--cream)}
+/* hero (absolute layout in vw, from the Figma frame 1440x1875). Sticky stage: the world scrolls up by min(scroll,T), then pins */
+.hero{position:relative;height:calc(67.7083vw + 100svh + 170svh);background:var(--cream)}
+.hs{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--cream)}
+.world{position:absolute;left:0;top:0;width:100%;height:130.2083vw;will-change:transform}
 .lg0{position:absolute;z-index:3;left:1.6667vw;top:2.5vw;width:95.903vw;height:auto;overflow:visible;pointer-events:none;transform-origin:50% 50%}
 .hn{position:absolute;z-index:2;left:1.3vw;right:1.3vw;top:32.6vw;display:flex;justify-content:space-between;text-transform:uppercase;font-size:clamp(11px,.9vw,15px)}
 .hh{position:absolute;z-index:2;left:1.6667vw;right:0;top:39.1667vw;margin:0;text-align:center;font:400 6.25vw/1.13 "Gentium Plus",Georgia,serif;letter-spacing:-.01em}
-.hp{position:absolute;z-index:1;left:0;top:67.7083vw;width:100%;height:62.5vw;opacity:0;color:var(--cream);font-size:clamp(11px,.9vw,15px)}
-.hp span{position:absolute;top:30.3%;line-height:1}
-.hp span:first-child{left:3.33vw}.hp span:last-child{right:4.4vw}
-.intro{padding:2.6vw var(--m) 7.8vw}
-.ib{margin:0;font:400 4.1vw/1.1 "Gentium Plus",Georgia,serif;letter-spacing:-.01em;max-width:92%}
-.btn{display:inline-block;margin:8.9vw 0 0 -.9vw;padding:.4vw 2vw .8vw;border-radius:1.25vw;background:var(--p);color:var(--cream);font:400 4.1vw/1.35 "Gentium Plus",Georgia,serif;transition:background .2s}
-.btn:hover{background:#4a1c62}
-.btn.pb{margin:2.9vw 0 0}
-.ir{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--m);margin-top:-1vw;min-height:18.5vw;align-items:end}
-.ir p{margin:0;max-width:30ch;font-size:clamp(12px,.9vw,15px);line-height:1.3}
-.ir .ph{width:15.6vw;aspect-ratio:.9;justify-self:end;align-self:start}
+.hp{position:absolute;z-index:1;left:0;top:67.7083vw;width:100%;height:max(62.5vw,100svh);opacity:0;color:var(--cream);font-size:clamp(11px,.9vw,15px);background:#9a9a9a;overflow:hidden}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hp span{position:absolute;z-index:1;top:30.3%;line-height:1;color:#fff}
+.hp span:first-of-type{left:3.33vw}.hp span:last-of-type{right:4.4vw}
+.hm{position:absolute;z-index:4;left:0;right:0;top:64svh;margin:0;text-align:center;font:400 6.25vw/1.1 "Gentium Plus",Georgia,serif;letter-spacing:-.01em;color:#000;opacity:0;pointer-events:none;will-change:transform}
 /* split stage */
 .band{position:relative;height:calc((var(--N) + .5)*100svh)}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;background:var(--cream)}
@@ -53,6 +49,8 @@ img{display:block}
 .cn .ml span{pointer-events:auto}
 .cn .lg{left:50%;top:calc(var(--m)*1.1);transform:translateX(-50%)}
 .cn .lg img,.tbl img{width:clamp(24px,2.6vw,40px);height:auto}
+.cn .tl,.cn .tr,.cn .lg{visibility:hidden}
+.pbar{visibility:hidden}
 /* top bar */
 .tb{position:fixed;z-index:60;left:0;right:0;top:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,var(--m));color:#000;text-transform:uppercase;font-size:clamp(11px,.9vw,15px);letter-spacing:.01em;opacity:0;pointer-events:none;transition:opacity .3s,color .3s}
 .tb.on{opacity:1;pointer-events:auto}
