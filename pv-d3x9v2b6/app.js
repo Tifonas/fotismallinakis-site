@@ -37,12 +37,13 @@ var lg=document.getElementById('lg0'),hp=document.getElementById('hp'),gL=docume
 var curS=-1,heroRun=false,vdur=0,lastT=-1;
 function bez(x1,y1,x2,y2){return function(t){if(t<=0)return 0;if(t>=1)return 1;var a=0,b=1,m,x;for(var i=0;i<28;i++){m=(a+b)/2;x=3*(1-m)*(1-m)*m*x1+3*(1-m)*m*m*x2+m*m*m;if(x<t)a=m;else b=m}m=(a+b)/2;return 3*(1-m)*(1-m)*m*y1+3*(1-m)*m*m*y2+m*m*m}}
 var ez=bez(.5,0,.5,1),eo=bez(0,0,.2,1);
+var XS=(function(){var lo=0,hi=1;for(var i=0;i<30;i++){var m=(lo+hi)/2;if(ez(m)<.2)lo=m;else hi=m}return lo})();
 var BX0=604.624,BX1=855.384,BY0=4.7749,BY1=363.958,BTIP=434.399,IX0=631.739,IX1=828.228,IY0=37.3804,IY1=331.33,TAIL=45.6128;
 function bub(d){var x0=BX0-d,x1=BX1+d;return 'M'+x1+' '+BY0+'H'+x0+'V'+BTIP+'L'+(x0+TAIL)+' '+BY1+'H'+x1+'V'+BY0+'ZM'+(IX1+d)+' '+IY1+'H'+(IX0-d)+'V'+IY0+'H'+(IX1+d)+'V'+IY1+'Z'}
 function geo(){var w=innerWidth,vh=innerHeight,T=hp.offsetTop,E=1.7*vh;return {w:w,vh:vh,T:T,E:E,tot:T+E}}
 function heroDraw(S,g){
 var w=g.w,f=w/1440,T=g.T,Sw=Math.min(S,T),K=2.92;
-var a=ez(cl(Sw/(.72*T),0,1)),b=ez(cl((Sw-.36*T)/(.28*T),0,1)),v=ez(cl((Sw-.64*T)/(.36*T),0,1));
+var a=ez(cl(Sw/(.72*T),0,1)),b=ez(cl((Sw-XS*.72*T)/(.28*T),0,1)),v=ez(cl((Sw-.64*T)/(.36*T),0,1));
 var ty=1250.273*f*a,k=1+(K-1)*a;
 var Cx=f*(24+690.5),Cy=f*(36+217.2);
 world.style.transform='translate3d(0,'+(-Sw)+'px,0)';
@@ -56,8 +57,8 @@ var Tm=Math.max(0,hy0-pt)*(1-v),Bm=Math.max(0,pt+ph-hy1)*(1-v),Lm=Math.max(0,hx0
 hp.style.clipPath='inset('+Tm+'px '+Rm+'px '+Bm+'px '+Lm+'px)';hp.style.opacity=a;
 var q=cl((S-T)/g.E,0,1);
 var e1=eo(cl(q/.3,0,1)),x1=ez(cl((q-.5)/.3,0,1)),e2=eo(cl((q-.55)/.3,0,1));
-m1.style.opacity=(1-x1)*(q>0?1:0);m1.style.transform='translate3d(0,'+((1-e1)*g.vh*.6-x1*g.vh*.08)+'px,0)';
-m2.style.opacity=q>.55?1:0;m2.style.transform='translate3d(0,'+((1-e2)*g.vh*.6)+'px,0)';
+m1.style.opacity=(1-x1)*(q>0?1:0);m1.style.transform='translate3d(0,'+((1-e1)*g.vh-x1*g.vh*.08)+'px,0)';
+m2.style.opacity=q>.55?1:0;m2.style.transform='translate3d(0,'+((1-e2)*g.vh)+'px,0)';
 if(vdur&&hv){var t=cl(S/g.tot,0,1)*vdur;if(Math.abs(t-lastT)>.02){lastT=t;try{hv.currentTime=t}catch(e){}}}
 }
 function heroLoop(){var g=geo(),tgt=cl(scrollY,0,g.tot);
